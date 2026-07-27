@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show toolchain
+        run: swift --version
+      - name: Build
+        run: swift build
+      # the parity fixture: 48 frames recorded from the upstream canvas
+      # engine, replayed op for op
+      - name: Test
+        run: swift test
+
+  platforms:
+    name: Build (${{ matrix.platform }})
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [iOS, tvOS, watchOS, visionOS]
+    steps:
+      - uses: actions/checkout@v4
+      # only the library — the demo app and the interactive gallery are
+      # macOS/iOS by design
+      - name: Build ThinkingOrbs
+        run: |
+          xcodebuild build -quiet \
+            -scheme ThinkingOrbs \
+            -destination "generic/platform=${{ matrix.platform }}"
