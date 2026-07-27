@@ -2,7 +2,7 @@
 
 Dotted thought-orb loading indicators for AI & agent UIs. Six hand-tuned animated states, each shipped at two purpose-tuned sizes, drawn with plain filled circles in a SwiftUI `Canvas` — no Metal, no shaders, no image assets.
 
-A SwiftUI port of Jakub Antalik's [thinking-orbs](https://github.com/Jakubantalik/thinking-orbs), carrying no JavaScript: the engine is ported to Swift and verified frame-for-frame against the canvas original (see [Parity](#parity)).
+By [Krishna Kumar](https://github.com/krishkumar) — a SwiftUI port of Jakub Antalik's [thinking-orbs](https://github.com/Jakubantalik/thinking-orbs), carrying no JavaScript: the engine is ported to Swift and verified frame-for-frame against the canvas original (see [Parity](#parity)).
 
 ## Install
 
@@ -149,11 +149,13 @@ Sources/ThinkingOrbsSnapshots/ writes Screenshots/*.png
 
 ## Attribution
 
-The engine, the six states and their tuning are Jakub Antalik's work, from
-[thinking-orbs](https://github.com/Jakubantalik/thinking-orbs) — the web original,
-with a [live demo](https://orbs.jakubantalik.com). This package is a port of that
-design to SwiftUI; the parity fixture exists precisely so it stays a port rather
-than a reinterpretation.
+This package — the Swift engine, the SwiftUI view, the preview scenes and the
+parity harness — is by **Krishna Kumar** ([@krishkumar](https://github.com/krishkumar)).
+
+The design it ports is Jakub Antalik's: the engine, the six states and their
+tuning come from [thinking-orbs](https://github.com/Jakubantalik/thinking-orbs),
+the web original, with a [live demo](https://orbs.jakubantalik.com). The parity
+fixture exists precisely so this stays a port rather than a reinterpretation.
 
 ## License
 
